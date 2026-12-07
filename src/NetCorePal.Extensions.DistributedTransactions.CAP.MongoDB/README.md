@@ -59,6 +59,6 @@ This implementation follows the same structure as other database providers in th
 
 ## Requirements
 
-- .NET 8.0, 9.0, or 10.0
-- MongoDB.EntityFrameworkCore 8.3.3+ / 9.0.3+
+- .NET 10.0 or 11.0
+- MongoDB.EntityFrameworkCore 10.0.2+
 - MongoDB Server 4.0+

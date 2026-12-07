@@ -261,7 +261,6 @@ public sealed class MongoDBNetCorePalDataStorage<TDbContext> : IDataStorage
         throw new ArgumentException($"Invalid table name: {table}", nameof(table));
     }
 
-#if NET9_0_OR_GREATER
     /// <summary>
     /// Delete a ReceivedMessage using Attach and Delete approach without querying
     /// </summary>
@@ -289,7 +288,6 @@ public sealed class MongoDBNetCorePalDataStorage<TDbContext> : IDataStorage
         context.PublishedMessages.Remove(entity);
         return await context.SaveChangesAsync();
     }
-#endif
 
     /// <summary>
     /// 保存 PublishedMessage 到库中，如果transaction不为null，则使用传入的事务
@@ -472,11 +470,7 @@ public sealed class MongoDBNetCorePalDataStorage<TDbContext> : IDataStorage
             .Where(m => (m.StatusName == nameof(StatusName.Delayed) && m.ExpiresAt < twoMinutesLater) ||
                         (m.StatusName == nameof(StatusName.Queued) && m.ExpiresAt < oneMinutesAgo))
             .OrderBy(m => m.Id)
-#if NET9_0_OR_GREATER
             .Take(_capOptions.Value.SchedulerBatchSize)
-#else
-            .Take(200)
-#endif
             .ToListAsync(token);
 
         await scheduleTask(dbTransaction, messages.Select(m => new NetCorePalMediumMessage

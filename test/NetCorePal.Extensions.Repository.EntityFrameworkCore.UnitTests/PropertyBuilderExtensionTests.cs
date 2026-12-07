@@ -34,7 +34,6 @@ public class PropertyBuilderExtensionTests
         Assert.IsType<StrongTypeGuidValueGenerator<TestId>>(s);
     }
     
-#if NET9_0_OR_GREATER
     [Fact]
     public void UseGuidVersion7ValueGenerator_ShouldThrowArgumentNullException_WhenBuilderIsNull()
     {
@@ -62,7 +61,5 @@ public class PropertyBuilderExtensionTests
         Assert.NotNull(s);
         Assert.IsType<StrongTypeGuidVersion7ValueGenerator<TestId>>(s);
     }
-#endif
 }
-
 

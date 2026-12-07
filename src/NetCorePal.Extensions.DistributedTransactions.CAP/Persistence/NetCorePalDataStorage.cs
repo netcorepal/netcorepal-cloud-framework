@@ -388,11 +388,7 @@ public sealed class NetCorePalDataStorage<TDbContext> : IDataStorage where TDbCo
             .Where(m => (m.StatusName == nameof(StatusName.Delayed) && m.ExpiresAt < twoMinutesLater) ||
                         (m.StatusName == nameof(StatusName.Queued) && m.ExpiresAt < oneMinutesAgo))
             .OrderBy(m => m.Id)
-#if NET9_0_OR_GREATER
             .Take(_capOptions.Value.SchedulerBatchSize)
-#else
-            .Take(200)
-#endif
             .ToListAsync(token);
 
         await scheduleTask(dbTransaction, messages.Select(m => new NetCorePalMediumMessage
@@ -414,7 +410,6 @@ public sealed class NetCorePalDataStorage<TDbContext> : IDataStorage where TDbCo
         await transaction.CommitAsync(token);
     }
 
-#if NET9_0_OR_GREATER
     public async Task<int> DeleteReceivedMessageAsync(long id)
     {
         await using var scope = _serviceProvider.CreateAsyncScope();
@@ -432,7 +427,6 @@ public sealed class NetCorePalDataStorage<TDbContext> : IDataStorage where TDbCo
             .Where(m => m.Id == id)
             .ExecuteDeleteAsync();
     }
-#endif
 
     public IMonitoringApi GetMonitoringApi()
     {

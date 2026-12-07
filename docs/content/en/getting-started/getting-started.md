@@ -12,7 +12,7 @@ Choose one of the following development tools:
 
 ### Install .NET SDK
 
-- [.NET 9 SDK](https://dot.net)
+- [.NET 10 SDK](https://dot.net)
 
 ### Install Docker Environment
 

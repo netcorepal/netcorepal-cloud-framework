@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.ServiceDiscovery;
 using NetCorePal.Context;
-#if NET8_0
 using Microsoft.OpenApi.Models;
-#endif
 using NetCorePal.Web.Application.Queries;
 using NetCorePal.OpenTelemetry.Diagnostics;
 using NetCorePal.SkyApm.Diagnostics;
@@ -248,7 +246,6 @@ try
             options.ServiceEnv = "";
         })
         .UseNetCorePalServiceDiscovery();
-#if NET8_0
     builder.Services.AddSwaggerGen(c =>
     {
         c.SwaggerDoc("v1", new OpenApiInfo
@@ -259,7 +256,6 @@ try
         var xmlFilename = $"{typeof(Program).Assembly.GetName().Name}.xml";
         c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
     });
-#endif
 
     #endregion
 
@@ -286,10 +282,8 @@ try
             return new KnownExceptionHandleMiddlewareOptions();
         }
     );
-#if NET8_0
     app.UseSwagger();
     app.UseSwaggerUI(options => { options.SwaggerEndpoint("/swagger/v1/swagger.json", "Web AppV1"); });
-#endif
     app.UseRouting();
     app.UseAuthentication();
     app.UseAuthorization();

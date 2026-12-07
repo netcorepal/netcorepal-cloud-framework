@@ -3,32 +3,6 @@
     <WarningsAsErrors>nullable</WarningsAsErrors>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <FrameworkVersion>8.0.0</FrameworkVersion>
-    <ExtensionsVersion>8.0.0</ExtensionsVersion>
-    <EntityFrameworkVersion>8.0.10</EntityFrameworkVersion>
-    <NpgsqlEntityFrameworkCorePostgreSQLVersion>8.0.4</NpgsqlEntityFrameworkCorePostgreSQLVersion>
-    <PomeloVersion>8.0.2</PomeloVersion>
-    <ShardingCoreVersion>7.8.2.2</ShardingCoreVersion>
-    <CapVersion>8.3.5</CapVersion>
-    <GaussDBEntityFrameworkCoreVersion>8.0.2</GaussDBEntityFrameworkCoreVersion>
-    <KingbaseESEntityFrameworkCoreVersion>8.0.1</KingbaseESEntityFrameworkCoreVersion>
-    <DMDBEntityFrameworkCoreVersion>8.0.0.37033</DMDBEntityFrameworkCoreVersion>
-    <MongoDBEntityFrameworkCoreVersion>8.3.3</MongoDBEntityFrameworkCoreVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0'">
-    <FrameworkVersion>9.0.0</FrameworkVersion>
-    <ExtensionsVersion>9.0.0</ExtensionsVersion>
-    <EntityFrameworkVersion>9.0.0</EntityFrameworkVersion>
-    <NpgsqlEntityFrameworkCorePostgreSQLVersion>9.0.1</NpgsqlEntityFrameworkCorePostgreSQLVersion>
-    <PomeloVersion>9.0.0</PomeloVersion>
-    <ShardingCoreVersion>7.9.2.2</ShardingCoreVersion>
-    <CapVersion>8.4.1</CapVersion>
-    <GaussDBEntityFrameworkCoreVersion>9.0.0</GaussDBEntityFrameworkCoreVersion>
-    <KingbaseESEntityFrameworkCoreVersion>9.0.0</KingbaseESEntityFrameworkCoreVersion>
-    <DMDBEntityFrameworkCoreVersion>9.0.0.37033</DMDBEntityFrameworkCoreVersion>
-    <MongoDBEntityFrameworkCoreVersion>9.0.3</MongoDBEntityFrameworkCoreVersion>
-  </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <FrameworkVersion>10.0.0</FrameworkVersion>
     <ExtensionsVersion>10.0.0</ExtensionsVersion>
@@ -93,6 +67,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="$(FrameworkVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(FrameworkVersion)" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.5.0" />
     <!--microsoft entity framework -->
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(EntityFrameworkVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Proxies" Version="$(EntityFrameworkVersion)" />
@@ -102,7 +77,6 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(EntityFrameworkVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(EntityFrameworkVersion)" PrivateAssets="All" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEntityFrameworkCorePostgreSQLVersion)" />
-    <PackageVersion Include="Pomelo.EntityFrameworkCore.MySql" Version="$(PomeloVersion)" Condition="'$(PomeloVersion)' != ''" />
     <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="$(MicrotingVersion)" Condition="'$(MicrotingVersion)' != ''" />
     <PackageVersion Include="DotNetCore.EntityFrameworkCore.GaussDB" Version="$(GaussDBEntityFrameworkCoreVersion)" />
     <PackageVersion Include="DotNetCore.EntityFrameworkCore.KingbaseES" Version="$(KingbaseESEntityFrameworkCoreVersion)" />
@@ -175,18 +149,6 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.9.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.9.0" />
     <PackageVersion Include="OpenTelemetry" Version="1.9.0" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.5.0" />
-    <PackageVersion Update="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
-    <PackageVersion Update="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
-    <PackageVersion Update="Microsoft.Extensions.Logging.Abstractions" Version="8.0.1" />
-    <PackageVersion Update="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
-    <PackageVersion Update="Microsoft.Extensions.Hosting" Version="8.0.1" />
-    <PackageVersion Update="Microsoft.Extensions.Options" Version="8.0.2" />
-    <PackageVersion Update="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.20" />
-    <PackageVersion Update="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="8.0.20" />
-    <PackageVersion Update="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
   <ItemGroup Condition="$(IsTestProject) != 'true'">
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="9.4.0.72892">
