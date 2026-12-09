@@ -19,7 +19,7 @@
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <FrameworkVersion>11.0.0</FrameworkVersion>
     <ExtensionsVersion>11.0.0</ExtensionsVersion>
-    <EntityFrameworkVersion>10.0.10</EntityFrameworkVersion>
+    <EntityFrameworkVersion>11.0.0</EntityFrameworkVersion>
     <NpgsqlEntityFrameworkCorePostgreSQLVersion>10.0.3</NpgsqlEntityFrameworkCorePostgreSQLVersion>
     <MicrotingVersion>10.0.9</MicrotingVersion>
     <ShardingCoreVersion>7.10.2.2</ShardingCoreVersion>
