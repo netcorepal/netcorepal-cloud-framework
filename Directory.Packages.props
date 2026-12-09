@@ -20,8 +20,8 @@
     <FrameworkVersion>11.0.0</FrameworkVersion>
     <ExtensionsVersion>11.0.0</ExtensionsVersion>
     <EntityFrameworkVersion>11.0.0</EntityFrameworkVersion>
-    <NpgsqlEntityFrameworkCorePostgreSQLVersion>10.0.3</NpgsqlEntityFrameworkCorePostgreSQLVersion>
-    <MicrotingVersion>10.0.9</MicrotingVersion>
+    <NpgsqlEntityFrameworkCorePostgreSQLVersion>11.0.0</NpgsqlEntityFrameworkCorePostgreSQLVersion>
+    <MicrotingVersion>11.0.0</MicrotingVersion>
     <ShardingCoreVersion>7.10.2.2</ShardingCoreVersion>
     <CapVersion>8.4.1</CapVersion>
     <GaussDBEntityFrameworkCoreVersion>10.0.0</GaussDBEntityFrameworkCoreVersion>
