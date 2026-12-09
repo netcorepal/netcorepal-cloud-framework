@@ -19,9 +19,7 @@ public class StrongTypeGuidVersion7ValueGeneratorTests
         Assert.NotNull(result2);
         Assert.NotEqual(Guid.Empty, result.Id);
         Assert.NotEqual(result.Id, result2.Id);
-#if NET9_0_OR_GREATER
         Assert.Equal(7, result.Id.Version);
         Assert.Equal(7, result2.Id.Version);
-#endif
     }
 }

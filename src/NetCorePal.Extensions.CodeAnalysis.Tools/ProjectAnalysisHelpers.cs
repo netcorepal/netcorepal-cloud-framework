@@ -237,7 +237,7 @@ internal static class ProjectAnalysisHelpers
     /// </summary>
     /// <param name="projectFilePath">Path to the .csproj file</param>
     /// <param name="verbose">Whether to print verbose output</param>
-    /// <returns>Target framework (e.g., "net8.0", "net9.0") or null if not found</returns>
+    /// <returns>Target framework (e.g., "net10.0") or null if not found</returns>
     internal static string? GetTargetFramework(string projectFilePath, bool verbose = false)
     {
         try

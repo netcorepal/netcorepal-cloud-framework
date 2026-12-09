@@ -150,7 +150,7 @@ dotnet new netcorepal-web -n My.Project.Name
 
 ## 开发调试
 
-1. 安装`.NET 9.0 SDK`或更高版本。
+1. 安装`.NET 10.0 SDK`或更高版本。
 
     SDK下载地址： <https://dot.net/download>
 

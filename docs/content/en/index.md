@@ -108,7 +108,7 @@ We have an open mindset and welcome anyone to provide opinions and suggestions, 
 
 ## Development and debugging
 
-1. Install `.NET 9.0 SDK` or higher.
+1. Install `.NET 10.0 SDK` or higher.
 
    SDK download address: <https://dot.net/download>
 

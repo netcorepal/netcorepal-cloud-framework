@@ -23,7 +23,7 @@
 	<!-- Define target frameworks based on SDK availability -->
 	<PropertyGroup>
 		<!-- Define base target frameworks -->
-		<BaseTargetFrameworks>net8.0;net9.0;net10.0</BaseTargetFrameworks>
+		<BaseTargetFrameworks>net10.0</BaseTargetFrameworks>
 		
 		<!-- Check if .NET 11 targeting pack exists -->
 		<!-- Use DOTNET_ROOT if available, otherwise use default paths -->
